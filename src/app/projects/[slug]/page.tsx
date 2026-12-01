@@ -133,7 +133,7 @@ export default async function ProjectDetailPage({
                   Region
                 </div>
                 <div className="mt-1.5 text-[clamp(15px,1.1vw,17px)] text-white">
-                  Maharashtra, India
+                  {project.location ?? "Maharashtra, India"}
                 </div>
               </div>
             </div>

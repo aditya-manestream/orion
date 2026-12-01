@@ -5,6 +5,8 @@ export type Project = {
   category: string;
   sector: string;
   scope: string;
+  /** Town and district of the site, when Orion has confirmed it. */
+  location?: string;
   photo: string;
   summary: string;
   description: string[];
@@ -18,6 +20,7 @@ export const PROJECTS: Project[] = [
     category: "Agro processing facility",
     sector: "Agricultural infrastructure",
     scope: "Design · Supply · Erection",
+    location: "Nevasa, Ahilyanagar, Maharashtra",
     photo: "/photos/site-blue-warehouse-aerial.jpg",
     summary:
       "A clear-span processing shed engineered for continuous material flow, from intake to storage.",
@@ -33,6 +36,7 @@ export const PROJECTS: Project[] = [
     category: "Textile manufacturing plant",
     sector: "Manufacturing plants",
     scope: "Design · Supply · Erection",
+    location: "Malegaon, Maharashtra",
     photo: "/photos/site-grey-warehouse-aerial.jpg",
     summary:
       "A wide-span manufacturing shell built around heavy machine rows and constant material movement.",
@@ -48,6 +52,7 @@ export const PROJECTS: Project[] = [
     category: "Poultry infrastructure",
     sector: "Agricultural infrastructure",
     scope: "Design · Supply · Erection",
+    location: "Kalwan, Maharashtra",
     photo: "/photos/site-frame-erection-aerial.jpg",
     summary:
       "A rapid-erection agricultural shed prioritising ventilation and structural durability over decades of use.",
