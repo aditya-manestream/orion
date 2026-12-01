@@ -5,8 +5,8 @@ export const PHONE_SECONDARY = { display: "+91 85301 22776", tel: "+918530122776
 export const LANDLINE = { display: "0253 691 1208", tel: "02536911208" };
 export const EMAIL = "support@oriondevelopers.com";
 
-// TODO(launch): confirm with Orion which number is on WhatsApp.
-// Every WhatsApp link on the site reads from here.
+// Orion's WhatsApp number (confirmed Dec 2026). Every WhatsApp link and the
+// enquiry form read from here.
 export const WHATSAPP_NUMBER = "917020475455";
 
 export function whatsappUrl(
