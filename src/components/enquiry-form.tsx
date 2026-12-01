@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { EMAIL } from "@/lib/contact";
+import { EMAIL, whatsappUrl } from "@/lib/contact";
 
 const BUILDING_TYPES = [
   "Warehouse / industrial shed",
@@ -24,36 +24,51 @@ const inputClasses =
 const labelClasses =
   "font-mono text-[11px] tracking-[0.2em] text-ink-800 uppercase";
 
+type Channel = "whatsapp" | "email";
+
+function buildEnquiry(form: FormData) {
+  const field = (key: string) => String(form.get(key) || "").trim() || "Not given";
+  const name = field("name");
+  const company = String(form.get("company") || "").trim();
+  const lines = [
+    `Name: ${name}`,
+    `Company: ${field("company")}`,
+    `Phone: ${field("phone")}`,
+    `Email: ${field("email")}`,
+    `Site location: ${field("location")}`,
+    `Building type: ${field("buildingType")}`,
+    `Approx. span / dimensions: ${field("span")}`,
+    `Timeline: ${field("timeline")}`,
+    "",
+    "Message:",
+    field("message"),
+  ];
+  return {
+    subject: `Project enquiry: ${name}${company ? ` (${company})` : ""}`,
+    body: lines.join("\n"),
+  };
+}
+
 export function EnquiryForm() {
-  const [status, setStatus] = useState<"idle" | "submitted">("idle");
+  const [sentVia, setSentVia] = useState<Channel | null>(null);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const submitter = (event.nativeEvent as SubmitEvent).submitter;
+    const channel: Channel =
+      submitter?.getAttribute("value") === "email" ? "email" : "whatsapp";
+    const { subject, body } = buildEnquiry(new FormData(event.currentTarget));
 
-    const lines = [
-      `Name: ${form.get("name")}`,
-      `Company: ${form.get("company") || "—"}`,
-      `Phone: ${form.get("phone")}`,
-      `Email: ${form.get("email") || "—"}`,
-      `Location: ${form.get("location") || "—"}`,
-      `Building type: ${form.get("buildingType")}`,
-      `Approx. span / dimensions: ${form.get("span") || "—"}`,
-      `Timeline: ${form.get("timeline")}`,
-      "",
-      "Message:",
-      String(form.get("message") || "—"),
-    ];
-
-    const subject = encodeURIComponent(
-      `Project enquiry — ${form.get("name")}${
-        form.get("company") ? ` (${form.get("company")})` : ""
-      }`,
-    );
-    const body = encodeURIComponent(lines.join("\n"));
-
-    window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
-    setStatus("submitted");
+    if (channel === "whatsapp") {
+      const url = whatsappUrl(`Hi Orion, I'd like to enquire about a project.\n\n${body}`);
+      // New tab keeps the site open on desktop; phones hand off to the app.
+      const win = window.open(url, "_blank");
+      if (win) win.opener = null;
+      else window.location.href = url;
+    } else {
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+    setSentVia(channel);
   }
 
   return (
@@ -199,17 +214,30 @@ export function EnquiryForm() {
         />
       </div>
 
-      <button
-        type="submit"
-        className="mt-2 bg-rust px-[34px] py-[19px] font-mono text-[13px] tracking-[0.16em] text-white uppercase transition-colors hover:bg-rust-dark"
-      >
-        Send enquiry
-      </button>
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+        <button
+          type="submit"
+          name="channel"
+          value="whatsapp"
+          className="bg-rust px-[34px] py-[19px] font-mono text-[13px] tracking-[0.16em] text-white uppercase transition-colors hover:bg-rust-dark"
+        >
+          Send on WhatsApp
+        </button>
+        <button
+          type="submit"
+          name="channel"
+          value="email"
+          className="min-h-11 self-start font-mono text-[12px] tracking-[0.16em] text-ink-600 uppercase underline decoration-white/30 underline-offset-4 transition-colors hover:text-white sm:self-center"
+        >
+          Send by email instead
+        </button>
+      </div>
 
-      {status === "submitted" && (
-        <p className="font-mono text-xs tracking-[0.1em] text-apricot">
-          Opening your email app with these details — send it across and
-          we&apos;ll come back with a preliminary design.
+      {sentVia && (
+        <p role="status" className="text-[15px] leading-[1.5] text-apricot">
+          {sentVia === "whatsapp"
+            ? "WhatsApp is opening with your details filled in. Tap send there and our team will reply on WhatsApp."
+            : "Your email app is opening with your details filled in. Press send there and we will reply by email."}
         </p>
       )}
     </form>
