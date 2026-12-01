@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Reveal } from "@/components/reveal";
+import { TestimonialQuote } from "@/components/testimonial-quote";
 import { EMAIL } from "@/lib/contact";
+import { getTestimonialBySlug } from "@/lib/testimonials";
+
+const CONTACT_QUOTE = getTestimonialBySlug("starwalk");
 
 export const metadata: Metadata = {
   title: "Request a PEB Quote",
@@ -23,17 +27,24 @@ export default function ContactPage() {
 
       <section className="bg-navy">
         <div className="mx-auto grid max-w-[1400px] grid-cols-[repeat(auto-fit,minmax(min(360px,100%),1fr))] gap-[clamp(40px,5vw,80px)] px-6 pt-[clamp(20px,2.4vw,32px)] pb-[clamp(56px,7vw,100px)] sm:px-8 lg:px-16">
-          <Reveal className="border border-white/[0.12] bg-navy-mid p-[clamp(22px,2.6vw,36px)]">
-            <span className="font-mono text-[11px] tracking-[0.24em] text-apricot uppercase">
-              Project enquiry
-            </span>
-            <h2 className="mt-3 text-balance font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-white">
-              Tell us what you&apos;re building
-            </h2>
-            <div className="mt-5">
-              <EnquiryForm />
-            </div>
-          </Reveal>
+          <div className="flex flex-col gap-[clamp(36px,4vw,56px)]">
+            <Reveal className="border border-white/[0.12] bg-navy-mid p-[clamp(22px,2.6vw,36px)]">
+              <span className="font-mono text-[11px] tracking-[0.24em] text-apricot uppercase">
+                Project enquiry
+              </span>
+              <h2 className="mt-3 text-balance font-display text-[clamp(22px,2vw,30px)] font-semibold tracking-[-0.02em] text-white">
+                Tell us what you&apos;re building
+              </h2>
+              <div className="mt-5">
+                <EnquiryForm />
+              </div>
+            </Reveal>
+            {CONTACT_QUOTE && (
+              <Reveal delay={0.08}>
+                <TestimonialQuote testimonial={CONTACT_QUOTE} />
+              </Reveal>
+            )}
+          </div>
 
           <Reveal delay={0.12} className="flex flex-col gap-8">
             <div className="border border-white/[0.12] bg-navy-mid p-[clamp(28px,3.2vw,44px)]">

@@ -19,6 +19,11 @@ Gap: no WhatsApp path anywhere on the site, although CLAUDE.md names WhatsApp as
 - Ten site photographs in `public/photos/` (aerials, frame erection, interiors, purlins, completed shells) and one labelled PEB anatomy diagram.
 - Office address, two mobiles, a landline and two email addresses.
 
+## Draft testimonials (placeholder, replace with real ones)
+- Six quotes in `src/lib/testimonials.ts`, written for Orion at the client's request (Dec 2026) until real ones arrive. Attributed by designation and real company name: the six client companies share Orion's owner, who approved this.
+- Shown on the homepage (three, between Projects and Process), under the enquiry form on `/contact` (Starwalk), and on each project page (that client's quote).
+- Designations (Project Manager, Chief Production Engineer, Trustee, Director, Plant Head, Factory Manager) are drafts; confirm each with Orion.
+
 ## Claims on the site that need confirmation (unverified)
 - "IS 800 · BIS verified" and "BIS-compliant structural detailing on every member" (hero stats, practice section).
 - "Zero-incident site protocol" / "Zero-incident culture".

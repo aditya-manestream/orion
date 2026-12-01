@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { ProjectCard } from "@/components/project-card";
 import { Reveal } from "@/components/reveal";
+import { TestimonialQuote } from "@/components/testimonial-quote";
 import { PROJECTS, getProjectBySlug } from "@/lib/projects";
+import { getTestimonialBySlug } from "@/lib/testimonials";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -35,6 +37,7 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  const testimonial = getTestimonialBySlug(project.slug);
   const related = PROJECTS.filter((p) => p.slug !== project.slug).slice(0, 3);
 
   return (
@@ -89,6 +92,12 @@ export default async function ProjectDetailPage({
                 {paragraph}
               </p>
             ))}
+            {testimonial && (
+              <TestimonialQuote
+                testimonial={testimonial}
+                className="mt-[clamp(36px,4vw,56px)]"
+              />
+            )}
           </Reveal>
           <Reveal delay={0.12} className="border border-white/[0.12] bg-navy-mid p-[clamp(28px,3vw,40px)]">
             <span className="font-mono text-[11px] tracking-[0.24em] text-apricot uppercase">

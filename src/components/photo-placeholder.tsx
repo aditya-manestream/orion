@@ -77,6 +77,11 @@ export function PhotoPlaceholder({
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-navy-deep/10 via-transparent to-navy-deep/85" />
         )}
 
+        {/* Top fade so the tag and fig label stay legible over bright sky. */}
+        {src && (tag || figLabel) && (
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-deep/75 via-navy-deep/35 to-transparent" />
+        )}
+
         {corners && (
           <>
             <div className="absolute top-4 left-4 h-6 w-6 border-t-2 border-l-2 border-rust" />
@@ -91,7 +96,7 @@ export function PhotoPlaceholder({
         )}
 
         {figLabel && (
-          <span className="absolute top-8 left-9 font-mono text-[11px] tracking-[0.22em] uppercase text-apricot">
+          <span className="absolute top-8 right-9 left-9 font-mono text-[11px] leading-[1.6] tracking-[0.22em] uppercase text-apricot">
             {figLabel}
           </span>
         )}

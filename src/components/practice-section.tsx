@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ADVANTAGES } from "./advantage-section";
+import { PhotoPlaceholder } from "./photo-placeholder";
 import { Reveal } from "./reveal";
 
 export const POINTS = [
@@ -32,6 +33,13 @@ export function PracticeSection() {
             point of accountability. Nothing is improvised on site, because
             nothing was left unresolved on paper.
           </p>
+          <PhotoPlaceholder
+            src="/photos/site-purlins-interior.jpg"
+            alt="Purlin and frame rows inside an Orion building during erection"
+            className="mt-[clamp(28px,3vw,40px)] aspect-[4/3] lg:aspect-[16/9]"
+            figLabel="Fig. 02 — Purlin rows, Orion site"
+            sizes="(min-width: 1024px) 45vw, 100vw"
+          />
           <div className="mt-[clamp(28px,3vw,40px)] flex flex-col border-b border-white/[0.13]">
             {POINTS.map((point, i) => (
               <div
