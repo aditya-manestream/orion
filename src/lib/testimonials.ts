@@ -2,6 +2,8 @@
 // supplies real ones. All six companies share Orion's owner, so quoting them
 // by designation and company name was approved. Replace the wording, keep the
 // slugs: each one matches a project in src/lib/projects.ts.
+import { getProjectBySlug } from "./projects";
+
 export type Testimonial = {
   slug: string;
   role: string;
@@ -59,4 +61,9 @@ export const FEATURED_TESTIMONIALS = TESTIMONIALS.slice(0, 3);
 
 export function getTestimonialBySlug(slug: string): Testimonial | undefined {
   return TESTIMONIALS.find((t) => t.slug === slug);
+}
+
+/** Site location for a quote, read from the matching project. */
+export function getTestimonialLocation(t: Testimonial): string | undefined {
+  return getProjectBySlug(t.slug)?.location;
 }

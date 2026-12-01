@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { FEATURED_TESTIMONIALS } from "@/lib/testimonials";
+import { FEATURED_TESTIMONIALS, getTestimonialLocation } from "@/lib/testimonials";
 import { Reveal } from "./reveal";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -78,6 +78,9 @@ export function TestimonialsSection() {
                     >
                       {t.company}
                     </Link>
+                    {getTestimonialLocation(t) && (
+                      <div className="-mt-1.5 text-[14px] text-ink-600">{getTestimonialLocation(t)}</div>
+                    )}
                   </figcaption>
                 </figure>
               );
