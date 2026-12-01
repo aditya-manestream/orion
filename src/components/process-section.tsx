@@ -62,7 +62,7 @@ export function ProcessSection() {
         <div>
           <Reveal className="border-b border-white/[0.34] pb-[clamp(22px,2.4vw,32px)]">
             <span className="font-mono text-[clamp(11px,1vw,13px)] tracking-[0.3em] text-navy uppercase">
-              08 / Process
+              09 / Process
             </span>
             <h2 className="mt-3 text-balance font-display text-[clamp(32px,3.8vw,58px)] leading-none font-bold tracking-[-0.03em] text-white">
               Scoping to commissioning
@@ -99,7 +99,7 @@ export function ProcessSection() {
         >
           <div id="contact">
             <span className="font-mono text-[clamp(11px,1vw,13px)] tracking-[0.3em] text-apricot uppercase">
-              09 / Get started
+              10 / Get started
             </span>
             <h2 className="mt-3 text-balance font-display text-[clamp(30px,3vw,46px)] leading-[0.96] font-bold tracking-[-0.03em] text-white">
               Let&apos;s engineer your next building.

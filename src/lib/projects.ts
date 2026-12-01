@@ -78,7 +78,7 @@ export const PROJECTS: Project[] = [
     category: "Weaving shed",
     sector: "Manufacturing plants",
     scope: "Design · Supply · Erection",
-    photo: "/photos/site-interior-frame-2.jpg",
+    photo: "/photos/site-blue-cladding-frame.jpg",
     summary:
       "A weaving shed with sky-lighting sheets built into the roof to cut daytime lighting load.",
     description: [

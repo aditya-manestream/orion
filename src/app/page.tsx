@@ -7,10 +7,11 @@ import { PracticeSection } from "@/components/practice-section";
 import { CapabilitiesAssuranceSection } from "@/components/assurance-section";
 import { ProjectsSection } from "@/components/projects-section";
 import { ProcessSection } from "@/components/process-section";
+import { TestimonialsSection } from "@/components/testimonials-section";
 
 // Order follows the client's sketch: hero with what we build, what is a PEB
 // beside its anatomy, practice beside advantages, capabilities beside
-// assurance, then projects, and process beside get started.
+// assurance, then projects, client quotes, and process beside get started.
 export default function Home() {
   return (
     <>
@@ -26,6 +27,7 @@ export default function Home() {
       <PracticeSection />
       <CapabilitiesAssuranceSection />
       <ProjectsSection />
+      <TestimonialsSection />
       <ProcessSection />
     </>
   );
